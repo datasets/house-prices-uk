@@ -1,4 +1,8 @@
+import http.client
 import logging
+import os
+import time
+import urllib.error
 import urllib.request
 import pandas as pd
 import argparse
@@ -8,13 +12,50 @@ logger = logging.getLogger(__name__)
 nationwide_archive_fp = 'archive/nationwide.xls'
 nationwide_data_fp = 'data/data.csv'
 
+# Nationwide "UK house price since 1952" (quarterly, xlsx), listed at
+# https://www.nationwide.co.uk/media/hpi/resources
+SOURCE_URL = 'https://www.nationwide.co.uk/media/hpi/download/uk-house-price-since-1952'
+USER_AGENT = 'datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)'
+ATTEMPTS = 5
+RETRY_CODES = {429, 500, 502, 503, 504}
+
 class Parser:
 
     def download(self):
-        """Download the data to the archive (cache)"""
-        nationwide = 'https://www.nationwidehousepriceindex.co.uk/download/uk-house-price-since-1952'
-        urllib.request.urlretrieve(nationwide, nationwide_archive_fp)
-        logger.info('Data downloaded to: %s', nationwide_archive_fp)
+        """Download the data to the archive (cache).
+
+        Fails closed: raises on HTTP errors (after retries with backoff) and
+        if the response is not an Excel file, so an error page is never saved.
+        """
+        body = None
+        for attempt in range(1, ATTEMPTS + 1):
+            try:
+                req = urllib.request.Request(SOURCE_URL, headers={'User-Agent': USER_AGENT})
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    ctype = resp.headers.get('Content-Type', '')
+                    body = resp.read()
+                break
+            except urllib.error.HTTPError as e:
+                if e.code not in RETRY_CODES or attempt == ATTEMPTS:
+                    raise
+                err = e
+            except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead, ConnectionError) as e:
+                if attempt == ATTEMPTS:
+                    raise
+                err = e
+            wait = 30 * 2 ** (attempt - 1)
+            logger.warning('Download failed (%s), retrying in %ss', err, wait)
+            time.sleep(wait)
+
+        # xlsx is a zip file; anything else (HTML error page, empty body) is bad.
+        if 'html' in ctype.lower() or not body.startswith(b'PK') or len(body) < 10_000:
+            raise SystemExit(f'Download from {SOURCE_URL} is not an xlsx file '
+                             f'(content-type {ctype!r}, {len(body)} bytes)')
+        tmp = nationwide_archive_fp + '.tmp'
+        with open(tmp, 'wb') as f:
+            f.write(body)
+        os.replace(tmp, nationwide_archive_fp)
+        logger.info('Data downloaded to: %s (%s bytes)', nationwide_archive_fp, len(body))
 
     def process(self):
         """Extract data from archive to output data file"""

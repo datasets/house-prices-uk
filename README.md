@@ -1,13 +1,13 @@
 <a className="gh-badge" href="https://datahub.io/core/house-prices-uk"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-UK house prices since 1953 as monthly time-series. Data comes from the Nationwide.
+UK house prices since 1953 as a quarterly time-series. Data comes from the Nationwide House Price Index.
 
 ## Data
 
 Data can be found in the `data/data.csv` file. See datapackage.json for
 source info.
 
-Source: [http://www.nationwide.co.uk/hpi/historical.htm](http://www.nationwide.co.uk/hpi/historical.htm)
+Source: Nationwide, "UK house price since 1952" ([direct download](https://www.nationwide.co.uk/media/hpi/download/uk-house-price-since-1952), from the [HPI resources page](https://www.nationwide.co.uk/media/hpi/resources)).
 
 ### Notes
 

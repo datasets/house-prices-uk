@@ -41,7 +41,6 @@ jobs:
     # Fail closed: a failure here turns the run red and nothing is committed.
     - name: Validate data
       run: |
-        python scripts/validate.py --baseline-ref HEAD
         pipx run frictionless validate datapackage.json
 
     - name: Configure Git

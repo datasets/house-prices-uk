@@ -90,7 +90,16 @@
   "upkeep": {
     "mode": "living",
     "refresh": "quarterly",
-    "workflow": ".github/workflows/actions.yml"
+    "workflow": ".github/workflows/actions.yml",
+    "gate": {
+      "resources": {
+        "data": {
+          "minRows": 280,
+          "key": "Date",
+          "dateField": "Date"
+        }
+      }
+    }
   },
   "status": "monitored"
 }

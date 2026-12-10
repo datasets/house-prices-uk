@@ -1,6 +1,7 @@
 {
   "name": "house-prices-uk",
   "title": "House Prices in the UK since 1952",
+  "description": "Average UK house prices by quarter since 1952, for all, new, modern and older homes, with annual change, from the Nationwide house price index.",
   "sources": [
     {
       "name": "Nationwide",
@@ -91,14 +92,35 @@
       "resources": [
         "data"
       ],
-      "title": "House Prices in the UK since 1952",
-      "specType": "simple",
+      "title": "Average UK house price since 1952",
+      "specType": "vega-lite",
       "spec": {
-        "type": "line",
-        "group": "Date",
-        "series": [
-          "Price (All)"
-        ]
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 340,
+        "mark": {
+          "type": "line",
+          "color": "#1d4ed8",
+          "strokeWidth": 1.8
+        },
+        "encoding": {
+          "x": {
+            "field": "Date",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "Price (All)",
+            "type": "quantitative",
+            "axis": {
+              "title": "Average price, £ (not adjusted for inflation)",
+              "format": ",.0f"
+            }
+          }
+        }
       }
     }
   ],

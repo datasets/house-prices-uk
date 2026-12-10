@@ -33,6 +33,9 @@ jobs:
       run: |
         pip install -r scripts/requirements.txt
 
+    - name: Test transformation
+      run: python -m unittest discover -s scripts
+
     - name: Run Script
       run: |
         python scripts/process.py download

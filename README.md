@@ -9,6 +9,8 @@ source info.
 
 Source: Nationwide, "UK house price since 1952" ([direct download](https://www.nationwide.co.uk/media/hpi/download/uk-house-price-since-1952), from the [HPI resources page](https://www.nationwide.co.uk/media/hpi/resources)).
 
+The Modern and Older price series were discontinued after Q2 2015. Their later values are empty, including the source’s “Series discontinued” cells in Q3 2015. Empty cells indicate missing values, not zero prices.
+
 ### Notes
 
 From the source XLS file (notes tab):
@@ -33,7 +35,7 @@ From the source XLS file (notes tab):
 
 ## Preparation
 
-Process is recorded and automated in python2 script:
+Process is recorded and automated in a Python script:
 
 ```bash
 pip install -r scripts/requirements.txt

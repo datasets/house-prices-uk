@@ -49,7 +49,10 @@
           },
           {
             "type": "number",
-            "name": "Price (New)"
+            "name": "Price (New)",
+            "constraints": {
+              "minimum": 1
+            }
           },
           {
             "type": "number",
@@ -57,7 +60,10 @@
           },
           {
             "type": "number",
-            "name": "Price (Modern)"
+            "name": "Price (Modern)",
+            "constraints": {
+              "minimum": 1
+            }
           },
           {
             "type": "number",
@@ -65,7 +71,10 @@
           },
           {
             "type": "number",
-            "name": "Price (Older)"
+            "name": "Price (Older)",
+            "constraints": {
+              "minimum": 1
+            }
           },
           {
             "type": "number",

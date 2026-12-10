@@ -70,7 +70,15 @@ class Parser:
 
         def fixup(series, decplaces=0):
             """Convert values to desired decimal places or integers."""
-            return [round(float(x), decplaces) if isinstance(x, (int, float)) else 0 for x in series]
+            values = []
+            for x in series:
+                if pd.isna(x) or x == '' or x == 'Series discontinued':
+                    values.append(None)
+                elif isinstance(x, (int, float)):
+                    values.append(round(float(x), decplaces))
+                else:
+                    raise ValueError(f'Unexpected nonnumeric source cell: {x!r}')
+            return values
 
         # Data extraction - assuming specific columns exist; adjust indices if necessary
         data = {

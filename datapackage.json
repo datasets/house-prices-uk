@@ -92,7 +92,7 @@
       "resources": [
         "data"
       ],
-      "title": "Average UK house price since 1952",
+      "title": "The average UK house price rose from £1,891 in 1953 to about £276,000 in 2026",
       "specType": "vega-lite",
       "spec": {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",

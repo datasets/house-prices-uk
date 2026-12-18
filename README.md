@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/house-prices-uk"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-UK house prices since 1953 as a quarterly time-series. Data comes from the Nationwide House Price Index.
+The average UK house cost £276,000 in August 2026, 146 times the £1,891 of 1953 and 50% above the 2007 peak of £184,000; prices are not adjusted for inflation. UK house prices since 1953 as a quarterly time-series. Data comes from the Nationwide House Price Index.
 
 ## Data
 

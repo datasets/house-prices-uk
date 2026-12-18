@@ -1,7 +1,7 @@
 {
   "name": "house-prices-uk",
   "title": "House Prices in the UK since 1952",
-  "description": "Average UK house prices by quarter since 1952, for all, new, modern and older homes, with annual change, from the Nationwide house price index.",
+  "description": "The average UK house cost £276,000 in August 2026, 146 times the £1,891 of 1953 and 50% above the 2007 peak of £184,000; prices are not adjusted for inflation. Quarterly average prices for all, new, modern and older homes since 1952, with annual change, from the Nationwide house price index.",
   "sources": [
     {
       "name": "Nationwide",
@@ -100,7 +100,7 @@
         "height": 340,
         "mark": {
           "type": "line",
-          "color": "#1d4ed8",
+          "color": "#111827",
           "strokeWidth": 1.8
         },
         "encoding": {

@@ -110,3 +110,7 @@ if __name__ == '__main__':
         getattr(p, action)()
     else:
         parser.print_help()
+    if action == 'process':
+        # HM Land Registry's UK House Price Index (data/ukhpi.csv) is built by its own script.
+        import subprocess, sys
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'ukhpi.py')], check=True)

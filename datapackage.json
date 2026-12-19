@@ -1,12 +1,16 @@
 {
   "name": "house-prices-uk",
   "title": "House Prices in the UK since 1952",
-  "description": "The average UK house cost £276,000 in August 2026, 146 times the £1,891 of 1953 and 50% above the 2007 peak of £184,000; prices are not adjusted for inflation. Quarterly average prices for all, new, modern and older homes since 1952, with annual change, from the Nationwide house price index.",
+  "description": "The average UK house cost £276,000 in August 2026 by Nationwide's index, 146 times the £1,891 of 1953; prices are not adjusted for inflation. Quarterly Nationwide prices since 1952, plus HM Land Registry's monthly UK House Price Index for the UK and its four nations since 1968.",
   "sources": [
     {
       "name": "Nationwide",
       "path": "https://www.nationwide.co.uk/media/hpi/download/uk-house-price-since-1952",
       "title": "Nationwide"
+    },
+    {
+      "title": "HM Land Registry, UK House Price Index: data downloads (Average prices file), via GOV.UK",
+      "path": "https://www.gov.uk/government/collections/uk-house-price-index-reports"
     }
   ],
   "licenses": [
@@ -84,6 +88,72 @@
         ]
       },
       "name": "data"
+    },
+    {
+      "path": "data/ukhpi.csv",
+      "name": "ukhpi",
+      "title": "UK House Price Index: monthly average prices for the UK and its nations, 1968-2026",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "name": "OGL-UK-3.0",
+          "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+          "title": "Open Government Licence v3.0. Contains HM Land Registry data © Crown copyright and database right 2026."
+        }
+      ],
+      "schema": {
+        "primaryKey": [
+          "date",
+          "region"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Month (first day). Values repeat for three months where only quarterly figures exist: before 1995 in England and Wales, before 2002 in the UK and Scotland, and throughout for Northern Ireland."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "United Kingdom, England, Scotland, Wales or Northern Ireland.",
+            "constraints": {
+              "enum": [
+                "United Kingdom",
+                "England",
+                "Scotland",
+                "Wales",
+                "Northern Ireland"
+              ]
+            }
+          },
+          {
+            "name": "average_price",
+            "type": "integer",
+            "description": "Average house price, pounds (mix-adjusted, not adjusted for inflation).",
+            "unit": "GBP"
+          },
+          {
+            "name": "monthly_change",
+            "type": "number",
+            "description": "Change in average price on the previous month, percent.",
+            "unit": "percent"
+          },
+          {
+            "name": "annual_change",
+            "type": "number",
+            "description": "Change in average price on the same month a year earlier, percent.",
+            "unit": "percent"
+          },
+          {
+            "name": "average_price_sa",
+            "type": "integer",
+            "description": "Seasonally adjusted average price, pounds: from 1995 for England and Wales, 2004 for Scotland, 2005 for the UK; not published for Northern Ireland.",
+            "unit": "GBP"
+          }
+        ]
+      }
     }
   ],
   "views": [
@@ -122,6 +192,86 @@
           }
         }
       }
+    },
+    {
+      "name": "nations",
+      "resources": [
+        "ukhpi"
+      ],
+      "title": "England's average house price, about £292,000, is half as much again as Scotland's £199,000",
+      "description": "Average house price in each UK nation, pounds, monthly since 2005, HM Land Registry's UK House Price Index (Northern Ireland quarterly). October 2026: England £292,000, Wales £217,000, Northern Ireland £207,000 (July-September), Scotland £199,000. Not adjusted for inflation; recent months are revised as more sales are registered.",
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum.region !== 'United Kingdom' && year(datum.date) >= 2005"
+          },
+          {
+            "calculate": "toNumber(datum.average_price)",
+            "as": "p"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "title": null,
+            "axis": {
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "p",
+            "type": "quantitative",
+            "title": "Average price, £ (not adjusted for inflation)",
+            "axis": {
+              "format": ",.0f"
+            }
+          },
+          "color": {
+            "field": "region",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "England",
+              "Wales",
+              "Northern Ireland",
+              "Scotland"
+            ],
+            "scale": {
+              "range": [
+                "#111827",
+                "#b91c1c",
+                "#2563eb",
+                "#7c3aed"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "region",
+              "title": "Nation"
+            },
+            {
+              "field": "date",
+              "type": "temporal",
+              "format": "%b %Y",
+              "title": "Month"
+            },
+            {
+              "field": "p",
+              "title": "Average price (£)",
+              "format": ",.0f"
+            }
+          ]
+        }
+      }
     }
   ],
   "collection": "property-prices",
@@ -136,10 +286,27 @@
           "key": "Date",
           "dateField": "Date",
           "noFutureDates": true
+        },
+        "ukhpi": {
+          "minRows": 3400,
+          "key": [
+            "date",
+            "region"
+          ],
+          "dateField": "date",
+          "noFutureDates": true
         }
       },
       "minRatio": 0.9
     }
   },
-  "status": "monitored"
+  "status": "monitored",
+  "keywords": [
+    "uk house prices",
+    "house price index",
+    "average house price uk",
+    "nationwide house price index",
+    "uk house price index",
+    "hm land registry"
+  ]
 }

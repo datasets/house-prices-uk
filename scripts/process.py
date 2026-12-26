@@ -63,7 +63,9 @@ class Parser:
 
         df = pd.read_excel(nationwide_archive_fp, sheet_name=0, header=None)
         # Data rows start with a quarter such as 'Q4 1952'; a fixed row offset once cut off the first one.
-        df = df[df[0].astype(str).str.match(r'Q[1-4] \d{4}$')]
+        df = df[df[0].astype(str).str.strip().str.match(r'Q[1-4] \d{4}$')]
+        if df.empty:
+            raise ValueError('No quarterly rows found: the workbook layout has changed')
 
         def fix_date(indate):
             """Convert quarter-year format to a date."""

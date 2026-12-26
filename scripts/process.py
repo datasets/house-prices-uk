@@ -61,7 +61,9 @@ class Parser:
         """Extract data from archive to output data file"""
         logger.info('Extracting data from XLS')
 
-        df = pd.read_excel(nationwide_archive_fp, sheet_name=0)
+        df = pd.read_excel(nationwide_archive_fp, sheet_name=0, header=None)
+        # Data rows start with a quarter such as 'Q4 1952'; a fixed row offset once cut off the first one.
+        df = df[df[0].astype(str).str.match(r'Q[1-4] \d{4}$')]
 
         def fix_date(indate):
             """Convert quarter-year format to a date."""
@@ -72,7 +74,7 @@ class Parser:
             """Convert values to desired decimal places or integers."""
             values = []
             for x in series:
-                if pd.isna(x) or x == '' or x == 'Series discontinued':
+                if pd.isna(x) or (isinstance(x, str) and x.strip() in ('', 'Series discontinued')):
                     values.append(None)
                 elif isinstance(x, (int, float)):
                     values.append(round(float(x), decplaces))
@@ -82,15 +84,15 @@ class Parser:
 
         # Data extraction - assuming specific columns exist; adjust indices if necessary
         data = {
-            'Date': [fix_date(x) for x in df.iloc[6:, 0]],
-            'Price (All)': fixup(df.iloc[6:, 2]),
-            'Change (All)': fixup(df.iloc[6:, 3], 1),
-            'Price (New)': fixup(df.iloc[6:, 5]),
-            'Change (New)': fixup(df.iloc[6:, 6], 1),
-            'Price (Modern)': fixup(df.iloc[6:, 8]),
-            'Change (Modern)': fixup(df.iloc[6:, 9], 1),
-            'Price (Older)': fixup(df.iloc[6:, 11]),
-            'Change (Older)': fixup(df.iloc[6:, 12], 1)
+            'Date': [fix_date(x) for x in df.iloc[:, 0]],
+            'Price (All)': fixup(df.iloc[:, 2]),
+            'Change (All)': fixup(df.iloc[:, 3], 1),
+            'Price (New)': fixup(df.iloc[:, 5]),
+            'Change (New)': fixup(df.iloc[:, 6], 1),
+            'Price (Modern)': fixup(df.iloc[:, 8]),
+            'Change (Modern)': fixup(df.iloc[:, 9], 1),
+            'Price (Older)': fixup(df.iloc[:, 11]),
+            'Change (Older)': fixup(df.iloc[:, 12], 1)
         }
 
         # Create DataFrame and write to CSV

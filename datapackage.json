@@ -1,7 +1,7 @@
 {
   "name": "house-prices-uk",
   "title": "House Prices in the UK since 1952",
-  "description": "The average UK house cost £276,000 in August 2026 by Nationwide's index, 146 times the £1,891 of 1953; prices are not adjusted for inflation. Quarterly Nationwide prices since 1952, plus HM Land Registry's monthly UK House Price Index for the UK and its four nations since 1968.",
+  "description": "The average UK house cost £276,000 in August 2026 by Nationwide's index, 146 times the £1,891 of 1952; prices are not adjusted for inflation. Quarterly Nationwide prices since 1952, plus HM Land Registry's monthly UK House Price Index for the UK and its four nations since 1968.",
   "sources": [
     {
       "name": "Nationwide",
@@ -162,7 +162,7 @@
       "resources": [
         "data"
       ],
-      "title": "The average UK house price rose from £1,891 in 1953 to about £276,000 in 2026",
+      "title": "The average UK house price rose from £1,891 in 1952 to about £276,000 in 2026",
       "specType": "vega-lite",
       "spec": {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",

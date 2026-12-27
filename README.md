@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/house-prices-uk"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-The average UK house cost £276,000 in the third quarter of 2026 by Nationwide's index, 146 times the £1,891 of late 1952 and 50% above the 2007 peak of £184,000; prices are not adjusted for inflation. UK house prices since 1952 as a quarterly time-series from the Nationwide House Price Index, plus HM Land Registry's monthly UK House Price Index (UKHPI) for the UK, England, Scotland, Wales and Northern Ireland since 1968, both refreshed quarterly. In October 2026 the UKHPI put the average home at £292,000 in England, £217,000 in Wales, £207,000 in Northern Ireland (its latest quarter, July to September) and £199,000 in Scotland.
+The average UK house cost £276,000 in summer 2026, 146 times the £1,891 of 1952 and 50% above the 2007 peak of £184,000; prices are not adjusted for inflation. UK house prices since 1952 as a quarterly time-series from the Nationwide House Price Index, plus HM Land Registry's monthly UK House Price Index (UKHPI) for the UK, England, Scotland, Wales and Northern Ireland since 1968, both refreshed quarterly. In October 2026 the UKHPI put the average home at £292,000 in England, £217,000 in Wales, £207,000 in Northern Ireland (its latest quarter, July to September) and £199,000 in Scotland.
 
 ## Data
 
